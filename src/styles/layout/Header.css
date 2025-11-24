@@ -1,0 +1,384 @@
+/* Header Styles */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(53, 73, 32, 0.95);
+  padding: 15px 0;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  max-height: 100px;
+}
+
+.main-header.scrolled {
+  background: rgba(53, 73, 32, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 10px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  max-height: 90px;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo img {
+  height: 50px;
+  margin-right: 15px;
+  transition: all 0.3s ease;
+}
+
+.main-header.scrolled .logo img {
+  height: 45px;
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 15px;
+}
+
+.nav-menu li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.nav-menu li a::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 15px;
+  right: 15px;
+  height: 2px;
+  background: #d4af37;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.nav-menu li a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-menu li a:hover {
+  color: #d4af37;
+}
+
+/* User Profile Menu */
+.user-profile-container {
+  position: relative;
+  margin-left: 20px;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid #d4af37;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.user-avatar:hover {
+  border-color: #FFD700;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-dropdown-menu {
+  position: absolute;
+  top: 65px;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+  overflow: hidden;
+  z-index: 1002;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-menu-content {
+  padding: 0;
+}
+
+.user-menu-header {
+  padding: 20px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.user-menu-header p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.convert-text {
+  display: block;
+  margin-top: 5px;
+  color: #999;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.user-menu-header.logged-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 15px;
+  background: linear-gradient(135deg, #354920 0%, #4a6b2c 100%);
+}
+
+.user-menu-header.logged-in img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #FFD700;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.username {
+  margin: 0;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.character-name {
+  display: block;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+}
+
+.discord-login-btn {
+  width: 100%;
+  padding: 12px 20px;
+  background: #5865F2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.discord-login-btn:hover {
+  background: #4752C4;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4);
+}
+
+.discord-login-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.user-menu-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.user-menu-options li {
+  padding: 14px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+}
+
+.user-menu-options li:last-child {
+  border-bottom: none;
+}
+
+.user-menu-options li:hover {
+  background: #354920;
+  color: white;
+}
+
+.user-menu-options li .test-badge {
+  margin-left: auto;
+  background: #ffc107;
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.user-menu-options li.logout {
+  color: #dc3545;
+}
+
+.user-menu-options li.logout:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.user-menu-options li svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1001;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 20px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-width: 2px;
+  }
+
+  .user-dropdown-menu {
+    top: 55px;
+    right: -10px;
+    min-width: 260px;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(0, 51, 102, 0.98);
+    flex-direction: column;
+    padding: 100px 30px 30px;
+    gap: 10px;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .nav-menu li a {
+    display: block;
+    padding: 15px 0;
+    font-size: 1.1rem;
+  }
+
+  .logo img {
+    height: 50px;
+  }
+
+  .main-header.scrolled .logo img {
+    height: 40px;
+  }
+}
